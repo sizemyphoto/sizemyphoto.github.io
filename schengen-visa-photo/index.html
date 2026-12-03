@@ -198,7 +198,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 <p>It is safest to take them off. If you keep them on, there must be no glare and your eyes must be fully visible.</p>
 <p class="note">Rules checked against visa-centre and government guidance, for example the <a href="https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html" rel="nofollow">Czech Ministry of Foreign Affairs photo rules</a>. Always follow your own visa centre's checklist if it differs.</p>
 </article>
-<footer class="foot"><nav aria-label="Guides"><a href="">Passport & visa photo maker</a><a href="schengen-visa-photo/">Schengen visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL & PAN photo resize</a></nav><p>Your photo is processed on your own device and never uploaded.</p></footer>
+<footer class="foot"><nav aria-label="Guides"><a href="">Passport & visa photo maker</a><a href="us-passport-photo/">US passport photo</a><a href="us-passport-renewal-photo/">US passport renewal photo</a><a href="us-visa-photo/">US visa photo</a><a href="uk-passport-photo/">UK passport photo</a><a href="eu-passport-id-photo/">EU passport &amp; ID photo</a><a href="schengen-visa-photo/">Schengen visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL & PAN photo resize</a></nav><p>Your photo is processed on your own device and never uploaded.</p></footer>
 <!--/SEO-BODY-->
 
 <script src="seg/selfie_segmentation.js"></script>
@@ -206,17 +206,25 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 <script>
 {
 // Document specs. head = head height (crown to chin) as share of photo height [min,max].
-// Checked against official sources on 30 Nov 2026 (travel.state.gov, gov.uk, canada.ca, Indian missions' ICAO notice).
+// Checked against official sources on 3 Dec 2026 (travel.state.gov, gov.uk, canada.ca, personalausweisportal.de, service-public.fr, Indian missions' ICAO notice).
 const DOCS=[
- {id:'us',name:'USA passport / visa (2×2 in)',mmW:50.8,mmH:50.8,px:[600,600],head:[.50,.69],bg:'White or off-white',tips:['No glasses','Neutral face, both eyes open','Plain white or off-white background']},
- {id:'in',name:'India passport (35×45 mm, Passport Seva)',mmW:35,mmH:45,px:[630,810],maxKB:250,head:[.80,.85],bg:'White',tips:['White background','Face straight, ears visible if possible','No shadows on face or background']},
- {id:'oci',name:'India OCI (2×2 in square)',mmW:50.8,mmH:50.8,px:[600,600],maxKB:200,head:[.50,.69],bg:'White or light',tips:['Square photo','Plain light background','Full face, front view']},
- {id:'uk',name:'UK passport (35×45 mm)',mmW:35,mmH:45,px:[413,531],head:[.64,.76],bg:'Light grey or cream',tips:['Plain light grey or cream background','No glasses glare, eyes clearly visible','Neutral expression, mouth closed']},
- {id:'sch',name:'Schengen visa — Switzerland, France, Germany, Italy & all Schengen (35×45 mm)',mmW:35,mmH:45,px:[413,531],head:[.70,.80],bg:'Light, plain',tips:['Plain light background','Face fills most of the frame','Neutral expression']},
- {id:'ca',name:'Canada passport (50×70 mm)',mmW:50,mmH:70,px:[591,827],head:[.44,.51],bg:'White or light',tips:['Plain white or light background','Neutral expression','Even lighting, no shadows']},
- {id:'ukd',name:'UK passport online (digital, 600×750 px)',mmW:35,mmH:45,px:[600,750],minKB:50,maxKB:9000,noEdit:true,noPrint:true,head:[.50,.60],bg:'Plain light grey or cream wall (kept as taken)',tips:['Ask someone to take it, no selfies','Stand in front of a plain light grey or cream wall','UK rules forbid edited photos, so the background is kept as taken']},
- {id:'ied',name:'Ireland passport online (digital, 715×951 px)',mmW:35,mmH:45,px:[715,951],maxKB:9000,noEdit:true,noPrint:true,head:[.50,.60],bg:'Plain white, light grey or cream wall (kept as taken)',tips:['Ask someone to take it, no selfies or webcams','Stand in front of a plain white or light grey wall','Irish rules forbid edited photos, so the background is kept as taken']},
- {id:'ex',free:true,name:'Exam / job form photo (custom px & KB) — free',mmW:35,mmH:45,px:null,head:[.60,.75],bg:'White or light',tips:['Check the size and KB limit in the form notice','Plain light background','Recent photo, front view']}
+ // USA - State Dept: original, unedited photo; no filters or digital changes, so the background is kept as taken
+ {id:'us',grp:'USA',name:'USA passport, printed (2×2 in)',mmW:50.8,mmH:50.8,px:[600,600],head:[.50,.69],noEdit:true,bgMin:185,bg:'Plain white or off-white wall (kept as taken)',tips:['No glasses','Neutral face, both eyes open','Stand in front of a plain white or off-white wall','US rules forbid edited photos, so the background is kept as taken']},
+ {id:'usr',grp:'USA',name:'USA passport renewal online (digital upload)',mmW:50.8,mmH:50.8,px:[1200,1200],minKB:54,maxKB:9000,noEdit:true,noPrint:true,bgMin:185,head:[.50,.69],bg:'Plain white or off-white wall (kept as taken)',tips:['Ask someone to take it, no selfies','No glasses, neutral face','Plain white or off-white wall','File comes out as a JPEG between 54 KB and 10 MB, as the renewal site requires']},
+ {id:'usv',grp:'USA',name:'USA visa (DS-160) & DV lottery (600×600, max 240 KB)',mmW:50.8,mmH:50.8,px:[600,600],maxKB:240,noEdit:true,bgMin:185,head:[.50,.69],bg:'Plain white or off-white wall (kept as taken)',tips:['No glasses','Plain white or off-white wall','Square JPEG up to 240 KB, as the visa form requires']},
+ // UK & Ireland - gov.uk: unaltered by computer software
+ {id:'ukd',grp:'UK & Ireland',name:'UK passport online (digital, 600×750 px or more)',mmW:35,mmH:45,px:[600,750],minKB:50,maxKB:9000,noEdit:true,noPrint:true,head:[.42,.52],bg:'Plain light grey or cream wall (kept as taken)',tips:['Ask someone to take it, no selfies','Head, shoulders and upper body in the photo','Plain light grey or cream wall','UK rules forbid edited photos, so the background is kept as taken']},
+ {id:'uk',grp:'UK & Ireland',name:'UK passport, printed (35×45 mm)',mmW:35,mmH:45,px:[413,531],head:[.64,.76],noEdit:true,bg:'Plain cream or light grey wall (kept as taken)',tips:['Plain cream or light grey wall','No glasses glare, eyes clearly visible','Neutral expression, mouth closed','UK rules forbid edited photos, so the background is kept as taken']},
+ {id:'ied',grp:'UK & Ireland',name:'Ireland passport online (digital, 715×951 px)',mmW:35,mmH:45,px:[715,951],maxKB:9000,noEdit:true,noPrint:true,head:[.50,.60],bg:'Plain white, light grey or cream wall (kept as taken)',tips:['Ask someone to take it, no selfies or webcams','Stand in front of a plain white or light grey wall','Irish rules forbid edited photos, so the background is kept as taken']},
+ // Europe
+ {id:'sch',grp:'Europe',name:'Schengen visa — Switzerland, France, Germany, Italy & all Schengen (35×45 mm)',mmW:35,mmH:45,px:[413,531],head:[.70,.80],bg:'Light, plain',tips:['Plain light background','Face fills most of the frame','Neutral expression']},
+ {id:'eu',grp:'Europe',name:'EU passport / ID card / residence permit (35×45 mm, ICAO)',mmW:35,mmH:45,px:[413,531],head:[.71,.80],noEdit:true,bg:'Plain light wall (kept as taken)',tips:['Plain light grey or light blue wall, no shadows','Neutral expression, mouth closed','Germany and France: ID and passport photos must come from a certified studio or booth, so check your country’s rules first','EU rules forbid edited photos, so the background is kept as taken']},
+ // Canada
+ {id:'ca',grp:'Canada',name:'Canada passport (50×70 mm)',mmW:50,mmH:70,px:[591,827],head:[.44,.51],bg:'White or light',tips:['Plain white or light background','Neutral expression','Even lighting, no shadows']},
+ // India
+ {id:'in',grp:'India',name:'India passport (35×45 mm, Passport Seva)',mmW:35,mmH:45,px:[630,810],maxKB:250,head:[.80,.85],bg:'White',tips:['White background','Face straight, ears visible if possible','No shadows on face or background']},
+ {id:'oci',grp:'India',name:'India OCI (2×2 in square)',mmW:50.8,mmH:50.8,px:[600,600],maxKB:200,head:[.50,.69],bg:'White or light',tips:['Square photo','Plain light background','Full face, front view']},
+ {id:'ex',grp:'Forms',free:true,name:'Exam / job form photo (custom px & KB) — free',mmW:35,mmH:45,px:null,head:[.60,.75],bg:'White or light',tips:['Check the size and KB limit in the form notice','Plain light background','Recent photo, front view']}
 ];
 const $=id=>document.getElementById(id);
 const stage=$('stage'),ctx=stage.getContext('2d');
@@ -226,7 +234,8 @@ function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.
 const MODE='test';          // 'test' = unlock is free while testing; 'live' = unlock goes to PAY_LINK
 const PAY_LINK='';          // payment link, added on launch day
 const INDIA=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-const PRICE=INDIA?'₹49':'$1.99';
+const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+const PRICE=INDIA?'₹49':/Europe\/London/.test(TZ)?'£2.49':/^Europe\//.test(TZ)?'€2.79':'$2.99';
 let unlocked=false;
 let doc=DOCS[0],img=null,cut=null,face=null,st={x:0,y:0,s:1},blobs={};
 let fd=null;
@@ -302,8 +311,10 @@ async function save(name,blob){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
 }
 function alertBox(t){$('segst').textContent=t}
-$('doc').innerHTML=DOCS.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
-{const q=new URLSearchParams(location.search).get('doc')||window.DEFAULT_DOC;if(q&&DOCS.some(d=>d.id===q))$('doc').value=q;}
+{const G=[...new Set(DOCS.map(d=>d.grp))];$('doc').innerHTML=G.map(g=>`<optgroup label="${g}">`+DOCS.filter(d=>d.grp===g).map(d=>`<option value="${d.id}">${d.name}</option>`).join('')+'</optgroup>').join('');}
+{let q=new URLSearchParams(location.search).get('doc')||window.DEFAULT_DOC;
+ if(!q){q=INDIA?'in':/Europe\/London/.test(TZ)?'ukd':/Europe\/Dublin/.test(TZ)?'ied':/^Europe\//.test(TZ)?'sch':/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal)/.test(TZ)?'ca':'usr';}
+ if(q&&DOCS.some(d=>d.id===q))$('doc').value=q;}
 
 const outPx=()=>doc.px?doc.px:[+$('cw').value||200,+$('ch').value||230];
 function sizeStage(){
@@ -319,6 +330,7 @@ function setDoc(){
   const lock=!!doc.noEdit;
   if(lock){$('rmbg').value='0';$('bri').value=100;}
   ['rmbg','bgc','bri'].forEach(i=>$(i).disabled=lock);
+  if(img)$('segst').textContent=lock?'This document does not allow edited photos, so your background is kept as taken.':(cut?'Background removed.':'');
   sizeStage();fit();draw();
 }
 function fit(){
@@ -372,7 +384,7 @@ $('file').addEventListener('change',e=>{
     $('segst').textContent='Removing background…';
     face=null;$('rot').value=0;
     let msg='';
-    try{cut=await removeBg(src);msg='Background removed. ';draw();}
+    try{cut=await removeBg(src);msg=doc.noEdit?'Photo kept unedited, as the rules for this document require. ':'Background removed. ';draw();}
     catch(e){cut=null;msg='Background removal is not available in this browser, so use a photo taken against a plain light wall. ';}
     $('segst').textContent=msg+'Finding your face…';
     try{const d=await detectFace(src);if(d){face=measure(d);fit();draw();msg+='Face placed automatically — drag or zoom to fine-tune.';}else msg+='No face found. Position it by hand using the guides.';}
@@ -471,8 +483,13 @@ $('make').addEventListener('click',async()=>{
     const A=g1.getImageData(0,0,W0,H0).data,M=cut.getContext('2d').getImageData(0,0,W0,H0).data;let n=0,s1=0,s2=0,lum=0;
     for(let y=0;y<H0;y+=6)for(let x=0;x<W0;x+=6){const i=(y*W0+x)*4;if(M[i+3]>20)continue;const v=0.3*A[i]+0.59*A[i+1]+0.11*A[i+2];n++;s1+=v;s2+=v*v;}
     if(n>50){const mean=s1/n,sd=Math.sqrt(Math.max(0,s2/n-mean*mean));
-      $('dmeta').textContent+= (sd>28||mean<150)?' · ⚠ Background is not plain and light — likely to be rejected. Retake against a plain light wall.':' · Background looks plain ✓';}
+      const minL=doc.bgMin||150;
+      $('dmeta').textContent+= sd>28?' · ⚠ Background is not plain — likely to be rejected. Retake against a plain wall.':mean<minL?(doc.bgMin?' · ⚠ Background is not white enough — retake against a white or off-white wall in good light.':' · ⚠ Background is too dark — retake against a plain light wall.'):' · Background looks plain ✓';}
   }
+  // warn if the photo does not cover the whole frame (blank corners look edited and get rejected)
+  {const a=-(+$('rot').value)*Math.PI/180,W=stage.width,H=stage.height;let ok=true;
+   for(const [X,Y] of [[0,0],[W,0],[0,H],[W,H]]){const dx=X-st.x,dy=Y-st.y,u=(dx*Math.cos(a)-dy*Math.sin(a))/st.s+img.width/2,v=(dx*Math.sin(a)+dy*Math.cos(a))/st.s+img.height/2;if(u<-1||v<-1||u>img.width+1||v>img.height+1)ok=false;}
+   if(!ok&&!(cut&&$('rmbg').value==='1'))$('dmeta').textContent+=' · ⚠ Your photo does not fill the frame (blank corners). Zoom in, or retake with more space around you.';}
   lockUI();$('pimg').closest('.card').classList.toggle('hide',!!doc.noPrint);$('outs').classList.remove('hide');$('outs').scrollIntoView({behavior:'smooth'});
 });
 setDoc();
