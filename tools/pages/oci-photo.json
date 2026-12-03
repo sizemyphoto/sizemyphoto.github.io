@@ -1,0 +1,14 @@
+{
+  "slug": "oci-photo",
+  "doc": "oci",
+  "title": "OCI Photo 2×2 Inch Square (under 200 KB) – Make It Online | SizeMyPhoto",
+  "description": "Make an OCI card photo for ociservices.gov.in: square JPEG between 200×200 and 900×900 pixels, up to 200 KB, 2×2 inch print. Free, and your photo never leaves your device.",
+  "h1": "OCI photo maker (2×2 inch square)",
+  "lead": "A square photo for the OCI online application and OCI miscellaneous services: JPEG up to 200 KB, plus a 2×2 inch print. Your photo stays on your device.",
+  "body": "<h2>OCI photo size and rules</h2>\n<p>The tool above is already set to the OCI format. It saves a 600×600 pixel JPEG, inside the allowed range.</p>\n<table>\n<tr><th>Shape</th><td>Square – equal width and height</td></tr>\n<tr><th>Digital size</th><td>From 200 × 200 up to 900 × 900 pixels</td></tr>\n<tr><th>File</th><td>JPEG / JPG, maximum 200 KB</td></tr>\n<tr><th>Printed size</th><td>2 × 2 inches (51 × 51 mm)</td></tr>\n<tr><th>Background</th><td>Plain light-coloured, no shadows</td></tr>\n<tr><th>Face</th><td>Full face, front view, eyes open, centred in the frame</td></tr>\n<tr><th>How recent</th><td>Recent – most checklists ask for a photo under 6 months old</td></tr>\n</table>\n<p>A 35×45 mm passport-style photo is the wrong shape for OCI. Use the square format.</p>\n<h2>How to make your OCI photo</h2>\n<ol><li>Stand in front of a plain light wall in even daylight. Ask someone to take the photo at eye level.</li>\n<li>Upload it above. Your face is centred automatically in a square frame.</li>\n<li>Tap <b>Make my photo</b> and download the JPEG to upload on the OCI portal.</li>\n<li>If your mission also asks for printed photos, download the print sheet and print it as a normal 4×6 photo.</li></ol>\n<p>Need an Indian passport photo instead? Use the <a href=\"india-passport-photo/\">Indian passport photo</a> page.</p>\n<p class=\"src\">Sources: <a href=\"https://cgiedinburgh.gov.in/content/OCI-FAQ-1.pdf\" rel=\"nofollow\">Consulate General of India, Edinburgh – OCI FAQ</a> and the official <a href=\"https://ociservices.gov.in/Photo-Spec-FINAL.pdf\" rel=\"nofollow\">OCI photo specification</a>. Final acceptance is decided by the issuing office.</p>",
+  "faq": [
+    ["What size is the OCI photo?", "A square photo: 2 × 2 inches when printed, and a JPEG between 200 × 200 and 900 × 900 pixels for upload."],
+    ["What is the maximum file size for the OCI photo upload?", "200 KB, in JPEG or JPG format."],
+    ["Can I use my passport photo for OCI?", "Only if it is square. A 35×45 mm passport photo is the wrong shape for the OCI application."]
+  ]
+}
